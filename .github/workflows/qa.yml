@@ -43,13 +43,13 @@ jobs:
         run: npm run classroom:verify && npm run classroom:starters
       - name: Infrastructure smoke test
         run: npm run test:smoke
-      # Future coverage gate: add Vitest coverage once student tests are implemented.
-      # Current TODO/skip starters are not meaningful coverage evidence.
       - name: Unit tests
         run: npm run test:unit
       - name: Release evidence and executable story checks
         if: github.event_name == 'pull_request' && github.base_ref == 'main'
         run: node scripts/governance/verify-release.mjs
+      - name: Service-to-repository integration tests
+        run: npm run test:integration
       - name: Install Chromium and Linux libraries
         run: npx playwright install --with-deps chromium
       - name: Verify Playwright test discovery
