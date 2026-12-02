@@ -1,10 +1,14 @@
-/** Session 2 · S06 · BookingService
- * Task: Mock room and clock; assert 422 and no save.
- * Use vi.fn() for a dependency, call the REAL application service, assert
- * both result and an important interaction (or non-interaction).
- * Remove test.todo and implement; do not change service rules to pass.
- * Expected test name: MethodName_StateUnderTest_ExpectedBehavior.
+/** Session 2 / S06 / BookingService
+ * TASK: Provide 121-minute request; assert 422 and save never called.
+ * 1. Arrange: create fresh mock dependencies and override necessary responses.
+ * 2. Act: call the real BookingService method.
+ * 3. Assert: output AND relevant dependency interactions.
+ * Use `vi.fn().mockResolvedValue(...)` where necessary.
+ * Replace `test.todo` with an executable test; do not edit the service.
  */
-import { test } from 'vitest';
+import { test, expect } from 'vitest';
+import { BookingService } from '../../../../src/application/booking-service.js';
+import { makeMockDependencies, sampleBooking, sampleRoom } from '../../../support/service-fixtures.ts';
 
+// `test`, `expect`, fixture and service imports are ready. Remove unused imports after implementation.
 test.todo('create_OverlongRequest_ShouldNotSave');
