@@ -26,7 +26,7 @@ export class BookingService {
       return { status: 422, body: { code: 'INVALID_GROUP', message: 'Group exceeds room capacity' } };
     }
     const existing = await this.bookings.findAll();
-    if (existing.some(b => b.roomId === room.id && blocksAvailability(b) && intervalsOverlap(b, input))) {
+    if (existing.some(b => blocksAvailability(b) && intervalsOverlap(b, input))) {
       return { status: 409, body: { code: 'BOOKING_CONFLICT', message: 'Room is already reserved for this time.' } };
     }
     const booking: Booking = {
