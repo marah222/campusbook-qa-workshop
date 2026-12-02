@@ -1,14 +1,39 @@
-/** Session 2 / S04 / BookingService
- * TASK: Supply valid room, empty bookings and fixed clock; inspect exact saved booking.
- * 1. Arrange: create fresh mock dependencies and override necessary responses.
- * 2. Act: call the real BookingService method.
- * 3. Assert: output AND relevant dependency interactions.
- * Use `vi.fn().mockResolvedValue(...)` where necessary.
- * Replace `test.todo` with an executable test; do not edit the service.
- */
-import { test, expect } from 'vitest';
+import { expect, test } from 'vitest';
 import { BookingService } from '../../../../src/application/booking-service.js';
-import { makeMockDependencies, sampleBooking, sampleRoom } from '../../../support/service-fixtures.ts';
+import { makeMockDependencies, sampleRoom } from '../../../support/service-fixtures.ts';
 
-// `test`, `expect`, fixture and service imports are ready. Remove unused imports after implementation.
-test.todo('create_ValidRequest_ShouldSaveBookingOnce');
+test('create_ValidRequest_ShouldSaveBookingOnce', async () => {
+  const { roomRepository, bookingRepository, clock } = makeMockDependencies();
+
+  roomRepository.findById.mockResolvedValue(sampleRoom);
+  bookingRepository.findAll.mockResolvedValue([]);
+
+  const service = new BookingService(roomRepository, bookingRepository, clock);
+
+  const validInput = {
+    roomId: 'R101',
+    start: '2027-03-18T11:00',
+    end: '2027-03-18T12:00',
+    people: 1
+  };
+
+  const result = await service.create(validInput, 'alice');
+
+  expect(result.status).toBe(201);
+  expect(result.body).toMatchObject({
+    status: 'CONFIRMED',
+    userId: 'alice',
+    roomId: 'R101'
+  });
+
+  expect(bookingRepository.save).toHaveBeenCalledExactlyOnceWith(
+    expect.objectContaining({
+      roomId: 'R101',
+      userId: 'alice',
+      start: '2027-03-18T11:00',
+      end: '2027-03-18T12:00',
+      people: 1,
+      status: 'CONFIRMED'
+    })
+  );
+});
