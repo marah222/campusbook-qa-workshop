@@ -3,10 +3,11 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { getVisibleRooms, meetsCapacity, isRoomAvailable } from '../build/domain/rooms.js';
-import { validateBookingRequest, intervalsOverlap } from '../build/domain/booking.js';
-import { canCancelBooking, blocksAvailability } from '../build/domain/cancellation.js';
-import { filterOwnedReservations, filterByStatus } from '../build/domain/reservations.js';
+import { RoomQueryService } from '../build/application/room-query-service.js';
+import { BookingService } from '../build/application/booking-service.js';
+import { CancellationService } from '../build/application/cancellation-service.js';
+import { MyReservationsService } from '../build/application/my-reservations-service.js';
+import { FixedClock, InMemoryBookingRepository, InMemoryRoomRepository } from '../build/infrastructure/in-memory-repositories.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const HOST = process.env.HOST || '127.0.0.1';
@@ -66,48 +67,48 @@ async function api(req, res, pathname, url) {
   }
   const user = userFrom(req);
   if (!user) return failure(res, 401, 'UNAUTHORIZED', 'Select a demo user.');
-  const store = storeFor(req);
+  const bookingRepository = new InMemoryBookingRepository(storeFor(req));
+  const roomRepository = new InMemoryRoomRepository(ROOM_DATA);
+  const clock = new FixedClock(DEMO_NOW);
+  const roomService = new RoomQueryService(roomRepository, bookingRepository);
+  const bookingService = new BookingService(roomRepository, bookingRepository, clock);
+  const cancellationService = new CancellationService(bookingRepository);
+  const reservationsService = new MyReservationsService(bookingRepository);
+
   if (pathname === '/api/rooms' && method === 'GET') {
     const minRaw = url.searchParams.get('minCapacity');
-    const minCapacity = minRaw === null ? 0 : Number(minRaw);
-    if (!Number.isInteger(minCapacity) || minCapacity < 0 || minCapacity > 100) return failure(res, 422, 'INVALID_GROUP', 'Invalid minimum capacity');
-    let rooms = getVisibleRooms(ROOM_DATA);
-    if (minRaw !== null) rooms = rooms.filter(room => meetsCapacity(room.capacity, minCapacity));
+    const minCapacity = minRaw === null ? undefined : Number(minRaw);
+    if (minCapacity !== undefined && (!Number.isInteger(minCapacity) || minCapacity < 0 || minCapacity > 100)) {
+      return failure(res, 422, 'INVALID_GROUP', 'Invalid minimum capacity');
+    }
     const start = url.searchParams.get('start');
     const end = url.searchParams.get('end');
     if (start !== null || end !== null) {
       if (!start || !end || end <= start) return failure(res, 422, 'INVALID_INTERVAL', 'Valid start and end are required');
-      rooms = rooms.filter(room => isRoomAvailable(room.id, { start, end }, store.bookings));
     }
+    const rooms = await roomService.listAvailable({
+      minCapacity,
+      ...(start && end ? { period: { start, end } } : {})
+    });
     return send(res, 200, rooms);
   }
   if (pathname === '/api/reservations' && method === 'GET') {
     const status = url.searchParams.get('status');
-    if (status && !['CONFIRMED','CANCELLED'].includes(status)) return failure(res, 422, 'INVALID_STATUS', 'Unknown status');
-    let bookings = filterOwnedReservations(store.bookings, user);
-    if (status) bookings = filterByStatus(bookings, status);
-    return send(res, 200, bookings.sort((a, b) => b.start.localeCompare(a.start)));
+    if (status && !['CONFIRMED', 'CANCELLED'].includes(status)) {
+      return failure(res, 422, 'INVALID_STATUS', 'Unknown status');
+    }
+    const bookings = await reservationsService.listForUser(user, status || undefined);
+    return send(res, 200, bookings);
   }
   if (pathname === '/api/reservations' && method === 'POST') {
     const input = await requestBody(req);
-    const room = ROOM_DATA.find(r => r.id === input.roomId);
-    if (!room || !room.active) return failure(res, 404, 'ROOM_NOT_FOUND', 'The room is not available');
-    const validation = validateBookingRequest(input, DEMO_NOW);
-    if (validation) return failure(res, validation.status, validation.code, validation.message);
-    if (input.people > room.capacity) return failure(res, 422, 'INVALID_GROUP', 'Group exceeds room capacity');
-    const conflict = store.bookings.some(b => b.roomId === room.id && blocksAvailability(b) && intervalsOverlap(b, input));
-    if (conflict) return failure(res, 409, 'BOOKING_CONFLICT', 'Room is already reserved for this time.');
-    const booking = { id: `BK-${store.next++}`, userId: user, roomId: room.id, start: input.start, end: input.end, people: input.people, status: 'CONFIRMED', createdAt: DEMO_NOW };
-    store.bookings.push(booking);
-    return send(res, 201, booking);
+    const result = await bookingService.create(input, user);
+    return send(res, result.status, result.body);
   }
   const cancelMatch = pathname.match(/^\/api\/reservations\/([\w-]+)\/cancel$/);
   if (cancelMatch && method === 'POST') {
-    const booking = store.bookings.find(b => b.id === cancelMatch[1]);
-    if (!booking || booking.userId !== user) return failure(res, 404, 'RESERVATION_NOT_FOUND', 'Reservation not found');
-    if (!canCancelBooking(booking, user)) return failure(res, 409, 'ALREADY_CANCELLED', 'This reservation is already cancelled');
-    booking.status = 'CANCELLED';
-    return send(res, 200, booking);
+    const result = await cancellationService.cancel(cancelMatch[1], user);
+    return send(res, result.status, result.body);
   }
   return failure(res, 404, 'NOT_FOUND', 'No matching API route');
 }

@@ -35,3 +35,6 @@ Paper story → Issue in Project → manual test evidence → personal test cont
 Use the account selector (Alice/Bob); it is **not real authentication**. Fixture clock: **March 18, 2027, 08:00**. Bookings must be 30–120 minutes, between 09:00–18:00, in the future, on the same day. Adjacent times do not overlap.
 
 **Do not share the instructor reference implementation.**
+
+## Session 2 — Business baseline and service testing
+The approved Product Owner rules are in `workshop/BUSINESS_RULES.md`. **S07: the owner may cancel any CONFIRMED reservation regardless of the start time**. S08 must still reject repeated cancellation at API level. Student test work: one `tests/unit/session2/team-*/sNN.mock.test.ts` mock-based test per person, one story-specific API test, and one team component-integration test. Keep independent evidence and AI disclosure.
