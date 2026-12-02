@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { headersFor, resetScenario } from '../support/api-fixtures.ts';
+import { headersFor, resetScenario } from '../../support/api-fixtures.ts';
 
 test('getRooms_ValidRequest_ShouldReturnVisibleRoomList', async ({ request }) => {
   const scope = 'instructor-room-list-example';
