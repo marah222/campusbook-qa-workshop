@@ -1,10 +1,14 @@
-/** Session 2 · S02 · RoomQueryService
- * Task: RoomRepository.findAll returns capacity=4; query minCapacity=4 and verify room retained.
- * Use vi.fn() for a dependency, call the REAL application service, assert
- * both result and an important interaction (or non-interaction).
- * Remove test.todo and implement; do not change service rules to pass.
- * Expected test name: MethodName_StateUnderTest_ExpectedBehavior.
+/** Session 2 / S02 / RoomQueryService
+ * TASK: Mock capacity-4 room; query with minCapacity:4 and expect it to remain.
+ * 1. Arrange: create fresh mock dependencies and override necessary responses.
+ * 2. Act: call the real RoomQueryService method.
+ * 3. Assert: output AND relevant dependency interactions.
+ * Use `vi.fn().mockResolvedValue(...)` where necessary.
+ * Replace `test.todo` with an executable test; do not edit the service.
  */
-import { test } from 'vitest';
+import { test, expect } from 'vitest';
+import { RoomQueryService } from '../../../../src/application/room-query-service.js';
+import { makeMockDependencies, sampleBooking, sampleRoom } from '../../../support/service-fixtures.ts';
 
+// `test`, `expect`, fixture and service imports are ready. Remove unused imports after implementation.
 test.todo('listAvailable_ExactCapacity_ShouldIncludeMatchingRoom');
