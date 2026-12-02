@@ -11,6 +11,7 @@ export class BookingService {
     private readonly clock: Clock
   ) {}
 
+  
   async create(input: BookingRequest, userId: string): Promise<ServiceResponse<Booking>> {
     const room = await this.rooms.findById(input.roomId);
     if (!room || !room.active) {
