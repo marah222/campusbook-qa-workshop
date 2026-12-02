@@ -1,6 +1,6 @@
 # Git workflow — four teams, eleven individual contributions
 
-Instructor provides a private repository, four existing branches and a GitHub Project. **Students do not work on `main`.**
+Instructor provides a private repository, four existing branches and a GitHub Project. **Students use personal story branches and PRs to team branches; the release branch `main` is reserved for approved releases.**
 
 | Team | Branch | Students | Reviews |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Substitute your assigned branch name. **Do not copy these commands literally if 
 - If multiple teammates use the same branch, agree who pushes first. Changes to distinct files are easier to integrate.
 - Commit your real change, using a message such as `test(api): add S05 conflict assertion`.
 - Before pushing, fetch changes from teammates and coordinate any non-fast-forward update with the integration lead. Never force-push over another student.
-- One team member opens a **draft PR** to `main` after the first real commit. Further pushes update the same PR.
+- One team member opens a **draft PR** from the team branch to `develop` after the team work is integrated and verified. Further pushes update the same PR.
 - Link the team's story Issues. A CI failure caused by a genuine product defect is useful evidence; keep the test and record the issue.
 - **Before formal cross-team review**, mark the PR ready for review so reviewers can submit their recommendations. It can remain unmergeable if required checks fail.
 
