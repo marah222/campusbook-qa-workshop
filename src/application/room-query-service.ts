@@ -10,12 +10,14 @@ export class RoomQueryService {
 
   async listAvailable(options: { minCapacity?: number; period?: Period } = {}): Promise<Room[]> {
     let visible = getVisibleRooms(await this.rooms.findAll());
-    if (options.minCapacity !== undefined) {
-      visible = visible.filter(room => meetsCapacity(room.capacity, options.minCapacity!));
+    const minCapacity = options.minCapacity;
+    if (minCapacity !== undefined) {
+      visible = visible.filter(room => meetsCapacity(room.capacity, minCapacity));
     }
-    if (options.period) {
+    const period = options.period;
+    if (period) {
       const bookings = await this.bookings.findAll();
-      visible = visible.filter(room => isRoomAvailable(room.id, options.period!, bookings));
+      visible = visible.filter(room => isRoomAvailable(room.id, period, bookings));
     }
     return visible;
   }
