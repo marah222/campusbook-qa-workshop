@@ -25,7 +25,7 @@ GitHub supports multiple rulesets targeting the same branch and each ruleset has
 
 **Important privilege boundary**: `Repository admin` role bypass applies to **every repository administrator**, not exclusively `@marah222`. Keep admin access limited. If you grant someone else Admin privileges, they may also skip review. If the UI provides a narrower supported bypass actor in your account, prefer it.
 
-Select mandatory status checks only after they have appeared on PRs. The connected GitHub integration cannot activate rulesets, and this repository's rulesets are not yet configured.
+Select mandatory status checks only after they have appeared on PRs. The repository owner has created the two governance rulesets. Verify active ruleset enforcement and required checks in GitHub Settings before every new class exercise.
 
 **Reviewers**: students cannot approve their own PRs. AI review is a second opinion and does not count as the required independent human review.
 
@@ -36,7 +36,7 @@ Select mandatory status checks only after they have appeared on PRs. The connect
 - Develop → main: owner-authorized release (no second reviewer required for the owner’s own PR), all 11 API story cases and 4 feature browser cases executable (no skipped placeholders), coverage and security checks green, documented known risks and signed release evidence. Release should **not** go ahead merely because the basic CI is green.
 
 ## Coverage policy
-Initial automated gate: domain unit coverage ≥85% lines, ≥80% statements and functions, ≥75% branches. These are **initial guardrails**, not evidence of exhaustive testing and not a grading measure. Review the coverage report; raise thresholds once the team adds meaningful scenarios. Fail if the coverage provider cannot run. The CI installs the matching Vitest coverage provider; for a durable lockfile, add a pinned matching provider to the repo's dev dependencies in a follow-up reviewed dependency update.
+Session 2 transition gate: domain + application unit coverage ≥60% lines, statements and functions, ≥50% branches. The prior domain-only measurement was ≥85% lines / ≥80% statements and functions / ≥75% branches. The denominator changed when application services were added; report both baselines distinctly and raise thresholds after the 11 mocked unit exercises are implemented. These are **initial guardrails**, not evidence of exhaustive testing and not a grading measure. Review the coverage report; raise thresholds once the team adds meaningful scenarios. Fail if the coverage provider cannot run. The CI installs the matching Vitest coverage provider; for a durable lockfile, add a pinned matching provider to the repo's dev dependencies in a follow-up reviewed dependency update.
 
 ## Security and code ownership
 - `npm audit --audit-level=high` blocks known high/critical package vulnerabilities. Moderate findings are recorded and reviewed rather than force-updated blindly.
