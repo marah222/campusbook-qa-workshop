@@ -12,9 +12,6 @@ export class CancellationService {
     if (!booking || booking.userId !== userId) {
       return { status: 404, body: { code: 'RESERVATION_NOT_FOUND', message: 'Reservation not found' } };
     }
-    if (booking.status === 'CANCELLED') {
-      return { status: 409, body: { code: 'ALREADY_CANCELLED', message: 'This reservation is already cancelled' } };
-    }
     if (!canCancelBooking(booking, userId)) {
       return { status: 409, body: { code: 'ALREADY_CANCELLED', message: 'This reservation is already cancelled' } };
     }
