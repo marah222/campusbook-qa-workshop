@@ -1,13 +1,11 @@
 import type { Booking } from './types.js';
 
-/** Only the owner may cancel a confirmed booking, strictly before its start. */
-export function canCancelBooking(booking: Booking, userId: string, now = new Date()): boolean {
-  return booking.userId === userId
-    && booking.status === 'CONFIRMED'
-    && now.getTime() < new Date(booking.start).getTime();
+/** BR-C07: only owner and CONFIRMED status determine cancellation eligibility. */
+export function canCancelBooking(booking: Booking, userId: string): boolean {
+  return booking.userId === userId && booking.status === 'CONFIRMED';
 }
 
-/** Checks whether a booking consumes a room time slot. */
-export function blocksAvailability(_booking: Booking): boolean {
-  return _booking.status === 'CONFIRMED';
+/** Only a confirmed reservation occupies a room's time slot. */
+export function blocksAvailability(booking: Booking): boolean {
+  return booking.status === 'CONFIRMED';
 }
