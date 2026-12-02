@@ -16,7 +16,8 @@ export class BookingService {
     if (!room || !room.active) {
       return { status: 404, body: { code: 'ROOM_NOT_FOUND', message: 'The room is not available' } };
     }
-    const problem = validateBookingRequest(input, this.clock.nowIsoMinute());
+    const now = this.clock.nowIsoMinute();
+    const problem = validateBookingRequest(input, now);
     if (problem) {
       return { status: 422, body: { code: problem.code, message: problem.message } };
     }
@@ -35,7 +36,7 @@ export class BookingService {
       end: input.end,
       people: input.people,
       status: 'CONFIRMED',
-      createdAt: this.clock.nowIsoMinute()
+      createdAt: now
     };
     await this.bookings.save(booking);
     return { status: 201, body: booking };
