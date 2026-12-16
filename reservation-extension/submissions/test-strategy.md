@@ -8,10 +8,10 @@
 05- API - High - conflict between already confirmed reservation and extended reservation
 06- API - High - requested end before the stored end
 07- API - High - different room reservation blocked extend reservation
+08- API - High - accepted extention during the booking
 
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 
 01- AC01 - API - non_owner - 403
-02- 
