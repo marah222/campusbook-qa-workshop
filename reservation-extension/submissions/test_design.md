@@ -6,7 +6,7 @@ Commit SHA:
 | Incorrect data presistence | High | Integration |
 | Extend after finishing the reservation | Meduim | API |
 | The New End is before the original End | Low | API |
-
+| Extend Overlap | High | API |
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
