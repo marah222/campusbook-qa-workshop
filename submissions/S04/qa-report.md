@@ -12,9 +12,10 @@ Commit SHA:
 | ID | AC | Level | Preconditions / input | Expected result |
 |TC01| AC01 |API |Non-owner |403|
 |TC02| AC03 |API |Duration exceeds limit | 422|
-|TC03| AC02 |Integration |no existing reservation | 404|
-|TC04| AC02 |Integration|expired reservation |409 |
-|TC05| Ac04 ||Integration|existing reservation overlap with extended interval | 409
+|TC03| AC02 |Integration |No existing reservation | 404|
+|TC04| AC02 |Integration|Expired reservation |409 |
+|TC05| AC04 |Integration|Existing reservation overlap with extended interval | 409 |
+|TC06| AC06 |Integration|Rejected request results in new audit record| 500 |
 
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
