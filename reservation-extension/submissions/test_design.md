@@ -17,7 +17,8 @@ Commit SHA:
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-| TC01 | AC01 | API | Non Owner | 403 |
+| TC01 | AC01 | API | Non Owner | 401 |
+| TC02 | AC01 | API | Owner | 200: { reservation, extension }; body { newEndTime } |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
