@@ -3,6 +3,7 @@ Commit SHA:
 ## Test Strategy
 Test Level | Priority | Risk
 api| High     | unauthorized access
+api| High     | extend but the state not be confirmed
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
