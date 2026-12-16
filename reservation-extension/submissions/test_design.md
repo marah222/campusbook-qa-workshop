@@ -10,6 +10,9 @@ Commit SHA:
 | Extended Updates edites the end only | High | API |
 | Extend creates exactly one audit record | High | Integration |
 | Rejected extends don't edit the audit records and other reservatios | High | Integration |
+| Atomic Extend and audit transaction | High | Integration |
+
+
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
