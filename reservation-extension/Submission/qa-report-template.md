@@ -31,6 +31,7 @@ integration | very High | partial changes if either write or commit fails
 |  15| 01 | API  | owner extend your reservations    | 200: { reservation, extension }; body { newEndTime }|
 |  16| 02 | API  | extend confirmed reservation |  200: { reservation, extension }; body { newEndTime }|
 |  17| 02 | API  | extend befor the current end |  200: { reservation, extension }; body { newEndTime }|
+|  18| 03 | API  | total durations equal 120 minutes|  200: { reservation, extension }; body { newEndTime }|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
