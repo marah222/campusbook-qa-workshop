@@ -14,7 +14,7 @@ Commit SHA:
 |2|AC01|integration|user who is the owner try to extend a reservation|201|
 |3|AC02|API|user try to extend a reservation before the end of the stored one|201|
 |4|AC02|API|user try to extend a reservation after the end of the stored one|409|
-
+|5|AC02|API|user try to extend a reservation at the end of the stored one|409|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
