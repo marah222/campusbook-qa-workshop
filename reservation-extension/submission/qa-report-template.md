@@ -12,6 +12,7 @@ Commit SHA:
 |exteding reservation to time after 18:00 or before present time | high | api|
 |conflictiog with other reservations | very high | api
 |Failure to record in the audit log | vety high | integration
+|Failed to report the error | vety high | integration
 
 ## Test design
 
