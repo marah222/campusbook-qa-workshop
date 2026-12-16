@@ -29,6 +29,7 @@ integration | very High | partial changes if either write or commit fails
 |  13| 08 | API         | extend where the new end time equal current end                               | 422 |
 |  14| 08 | Integration | correct more one extend and check the success extend for each request | 200: { reservation, extension }; body { newEndTime }|
 |  15| 01 | API  | owner extend your reservations    | 200: { reservation, extension }; body { newEndTime }|
+|  16| 02 | API  | extend confirmed reservation |  200: { reservation, extension }; body { newEndTime }|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
