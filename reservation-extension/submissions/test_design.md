@@ -11,6 +11,7 @@ Commit SHA:
 | Extend creates exactly one audit record | High | Integration |
 | Rejected extends don't edit the audit records and other reservatios | High | Integration |
 | Atomic Extend and audit transaction | High | Integration |
+| Further Extensions rejection | Medium | API |
 
 
 
