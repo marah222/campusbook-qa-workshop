@@ -7,6 +7,7 @@ Commit SHA:
 | Rixk | Priority | Test Level|
 |Unaouthreized| high | api |
 |extending unconfirmed reservation | high | api|
+|extending to end less than real reservation end | low | api|
 
 ## Test design
 
