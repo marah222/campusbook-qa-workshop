@@ -19,5 +19,7 @@
 03- AC03 - API - requested end before the stored end - 422
 04- AC03 - API - out of campus time - 422
 05- AC03 - API - out of campus date (in weekend) - 422
+06- AC03 - API - out of campus date (in weekend) and time - 422
+
 
 
