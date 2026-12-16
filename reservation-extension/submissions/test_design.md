@@ -5,6 +5,8 @@ Commit SHA:
 | Unauthorized extension | High | API |
 | Incorrect data presistence | High | Integration |
 | Extend after finishing the reservation | Meduim | API |
+| The New End is before the original End | Low | API |
+
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
