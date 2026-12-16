@@ -10,7 +10,7 @@ Commit SHA:
 |Integration | meduim | Rejected requests results in inserting audit record |
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-|---|---|---|---|---|
+|TC01| AC01 |API |Non-owner |403|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
