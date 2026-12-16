@@ -28,6 +28,7 @@ Commit SHA:
 | Tc09| 5 | integration | extending a reservation |409|
 | Tc10| 6 | integration | extending a reservation |409|
 | Tc11| 7 | integration | extending a reservation |409|
+| Tc12| 8 | api | further extending a reservation |422|
 
 ## Execution evidence
 
