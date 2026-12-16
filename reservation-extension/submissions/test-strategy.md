@@ -28,4 +28,5 @@
 12- AC08 - API - request for extention after an ended previous extention - 200
 13- AC03 - API - request for extention with no end date - 400
 14- AC04 - API - request for extention of a non_existing reservation - 404
+15- AC04 - API - request for extention reservation but for a different room - 403
 
