@@ -25,6 +25,7 @@ Commit SHA:
 | Tc06| 3 | api | Extending to an end time that is earlier than 9:00 or later than 18:00|422|
 | Tc07| 4 | integration |interval overlap with other confirmed reservation |409|
 | Tc08| 5 | api | updateing reservation's other fields with the reservation's end after extending the reservatoin|422|
+| Tc09| 5 | integration | extending a reservation |409|
 
 ## Execution evidence
 
