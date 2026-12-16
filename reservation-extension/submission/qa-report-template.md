@@ -19,7 +19,8 @@ Commit SHA:
 | ID | AC | Level | Preconditions / input | Expected result |
 | Tc01| 1 | api | Extending a reservation with out own it|403|
 | Tc02| 2 | api | Extending Unconfirmed reservation|422|
-| Tc03| 3 | api | Extending a booking after it has ended|422|
+| Tc03| 2 | api | Extending a booking after it has ended|409|
+| Tc04| 3 | api | Extending to an end time that is earlier than the current end time of the booking|422|
 
 ## Execution evidence
 
