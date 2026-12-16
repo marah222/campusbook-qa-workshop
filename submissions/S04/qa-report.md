@@ -2,6 +2,8 @@
 Commit SHA:
 ## Test Strategy
 | Test Level  | Priority  | Risk  |
+| API | high | Unauthirized access
+
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
