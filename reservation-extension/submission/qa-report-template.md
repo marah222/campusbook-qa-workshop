@@ -18,6 +18,7 @@ Commit SHA:
 
 | ID | AC | Level | Preconditions / input | Expected result |
 | Tc01| 1 | api | Extending a reservation with out own it|403|
+| Tc02| 2 | api | Extending Unconfirmed reservation|422|
 
 ## Execution evidence
 
