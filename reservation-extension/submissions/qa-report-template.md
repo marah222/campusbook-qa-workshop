@@ -11,6 +11,8 @@ Commit SHA:
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |1|AC01|integration|user who is not the owner try to extend a reservation|403|
+|2|AC01|integration|user who is the owner try to extend a reservation|201|
+|3|AC02|API|user try to extend a reservation before the end of the stored one|201|
 
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
