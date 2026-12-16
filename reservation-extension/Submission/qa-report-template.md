@@ -14,12 +14,14 @@ integration | very High | change the reservation and audit record when unsuccess
 integration | very High | partial changes if either write or commit fails
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-|  1 | 01 |  API  | non-owner or anothor owner                  | 403 |
-|  2 | 02 |  API  | extend the reservation unconfirmed          | 422 |
-|  3 | 02 |  API  | extend after current end                    | 409 |
-|  4 | 03 |  API  | new time befor the stored end               | 422 |
-|  5 | 03 |  API  | Total duration longer than 120 minutes      | 422 |
-|  6 | 03 |  API  | new time end after 18:00 during same day    | 422 |
+|  1 | 01 |  API  | non-owner or anothor owner                                                          | 403 |
+|  2 | 02 |  API  | extend the reservation unconfirmed                                                  | 422 |
+|  3 | 02 |  API  | extend after current end                                                            | 409 |
+|  4 | 03 |  API  | new time befor the stored end                                                       | 422 |
+|  5 | 03 |  API  | Total duration longer than 120 minutes                                              | 422 |
+|  6 | 03 |  API  | new time end after 18:00 during same day                                            | 422 |
+|  7 | 04 |  API  | extend reservation where the same room have reservetion confirmed during the time   | 409 |
+
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
