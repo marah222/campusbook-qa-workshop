@@ -23,6 +23,6 @@
 07- AC03 - API - out of campus date (in weekend) and time - 422
 08- AC03 - API - exceeded time limit - 422
 09- AC04 - API - request for extention conflicts with next reservation - 409
-
-
+10- AC04 - API - request for extention after the next reservation was cancelled - 200
+11- AC04 - API - request for extention in the same time as a confirmed reservation in another room - 200 
 
