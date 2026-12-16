@@ -22,7 +22,7 @@
 06- AC03 - API - out of campus date (in weekend) - 422
 07- AC03 - API - out of campus date (in weekend) and time - 422
 08- AC03 - API - exceeded time limit - 422
-09- 
+09- AC04 - API - request for extention conflicts with next reservation - 409
 
 
 
