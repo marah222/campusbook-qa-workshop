@@ -3,9 +3,10 @@ Commit SHA:
 ## Test Strategy
 | Test Level  | Priority  | Risk  |
 | API | high | Unauthorized access |
-|Integration | high | inconsisstent data |
-|Integration | high | existing reservation update fails after success |
+|Integration | high | Inconsisstent data |
+|Integration | high | Existing reservation update fails after success |
 |Integration | high | Rejected requests affect reservations |
+|Integration | meduim | Inserting reservation's audit record fails |
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
