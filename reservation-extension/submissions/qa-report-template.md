@@ -6,7 +6,8 @@ Commit SHA:
 |API|moderate|break the time policy|
 |integration|high|overlap with confirmed reservation|
 |integration|high|confiremed extention saved on the audit and rejected does not|
-|integration|high|the extentionwith saving in the audit is a transaction|
+|integration|high|the extention with saving in the audit is a transaction|
+|API|moderate|multiple extention is allowed but repeated extention is rejected|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
