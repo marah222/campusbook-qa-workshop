@@ -1,10 +1,17 @@
 ## test strategy
 | test level | priority | Risk |
 
-01- API - High - unauthorized extention
-02- integration - High - Incorrect data presistance
-03- API - High -  out of campus date and time
+01- API - very High - unauthorized extention
+02- integration - very High - Incorrect data presistance
+03- API - very High -  out of campus date and time
 04- API - High -  reservation duration out of range (120 min)
 05- API - High - conflict between already confirmed reservation and extended reservation
 06- API - High - requested end before the stored end
 07- API - High - different room reservation blocked extend reservation
+
+
+## Test design
+| ID | AC | Level | Preconditions / input | Expected result |
+
+01- AC01 - API - non_owner - 403
+02- 
