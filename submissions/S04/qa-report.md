@@ -7,6 +7,7 @@ Commit SHA:
 |Integration | high | Existing reservation update fails after success |
 |Integration | high | Rejected requests affect reservations |
 |Integration | meduim | Inserting reservation's audit record fails |
+|Integration | meduim | Rejected requests results in inserting audit record |
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
