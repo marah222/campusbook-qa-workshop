@@ -24,6 +24,7 @@ integration | very High | partial changes if either write or commit fails
 |  8 | 05 | Integration | uncorrect extend reservation                                                  | 400 |
 |  9 | 05 | Intgration  | success extend reservation    | 200: { reservation, extension }; body { newEndTime }|
 |  10| 05 | Integration | correct extend reservation |                                                  | 409 |
+|  11| 06 | Integration | correct extend reservation                                                    | 409 |
 
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
