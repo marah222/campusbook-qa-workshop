@@ -8,6 +8,7 @@ api| High     | extend after the current end
 api| High     | after extend new time must be after stored end
 api| High     | full time to reservation exceed 120 minutes
 api| High     | original start befor 9:00 or original campus date later than 18:00
+api| High     | extend time but another person reserve same room during extend time
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
