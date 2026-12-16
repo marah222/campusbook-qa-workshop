@@ -10,7 +10,8 @@ Commit SHA:
 |extending to end less than real reservation end | low | api|
 |reservation time exceed 120 minutes after extending| low | api
 |exteding reservation to time after 18:00 or before present time | high | api|
-|conflictiog with other reservations | very high | integration
+|conflictiog with other reservations | very high | api
+|Failure to record in the audit log | vety high | integration
 
 ## Test design
 
