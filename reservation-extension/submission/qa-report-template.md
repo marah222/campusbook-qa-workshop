@@ -8,6 +8,7 @@ Commit SHA:
 |Unaouthreized| high | api |
 |extending unconfirmed reservation | high | api|
 |extending to end less than real reservation end | low | api|
+|reservation time exceed 120 minutes after extending| low | api
 
 ## Test design
 
