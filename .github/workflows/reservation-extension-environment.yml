@@ -14,11 +14,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: reservation-extension/.nvmrc
-      - name: Resolve Node 24 type declarations (temporary lockfile probe)
-        run: |
-          cp package-lock.json /tmp/extension-lock-before.json
-          npm install --save-dev --save-exact --package-lock-only --ignore-scripts --no-audit --no-fund @types/node@24
-          node --input-type=module -e 'import fs from "node:fs"; const a=JSON.parse(fs.readFileSync("/tmp/extension-lock-before.json")); const b=JSON.parse(fs.readFileSync("package-lock.json")); const changed=Object.fromEntries(Object.entries(b.packages).filter(([k,v])=>JSON.stringify(a.packages[k])!==JSON.stringify(v))); const removed=Object.keys(a.packages).filter(k=>!(k in b.packages)); console.log("LOCK_DELTA="+JSON.stringify({changed,removed}));'
       - run: npm ci --no-audit --no-fund
       - run: npm --prefix reservation-extension run verify
       - uses: actions/upload-artifact@v4
