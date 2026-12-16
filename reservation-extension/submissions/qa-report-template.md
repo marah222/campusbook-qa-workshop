@@ -3,10 +3,22 @@ Commit SHA:
 ## Test stratgy
 |Risk | level |priority|
 |not the owner|api|high|
+|alter after seesion ends |api|high|
+|violation in the session lenght policy|api|high|
+|overlap between 2sessions|integration|veryhigh|
+
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |1 | AC1 |api |Correct request from a user with different id|403|
 |2 | AC1 |api |Correct request from a true user|201|
+|3 | AC2 |api |request from the valid user during session|201|
+|4 | AC2 |api |request from the valid user before session|201|
+|5 | AC2 |api |request from the valid user before session|400|
+|6 | AC3 |api |request from the valid user to extend withing the limt|201|
+|7 | AC3 |api |request from the valid user to extend over the limit|422|
+|8 | AC3 |api |request from the valid user include start before 9:00 |422|
+|9 | AC3 |api |request from the valid user include end after 18:00|422|
+
 
 
 ## Execution evidence
