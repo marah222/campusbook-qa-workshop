@@ -17,7 +17,7 @@ Commit SHA:
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-|---|---|---|---|---|
+| TC01 | AC01 | API | Non Owner | 403 |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
