@@ -22,7 +22,7 @@ Commit SHA:
 | TC03 | AC02 | API | current time after the reservation's end | 409 |
 | TC04 | AC02 | API | current time after the reservation's end | 200: { reservation, extension }; body { newEndTime } |
 | TC05 | AC03 | API | The requested end before the stored end | 422 |
-
+| TC06 | AC03 | API | The requested end after the stored end | 200: { reservation, extension }; body { newEndTime } |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
