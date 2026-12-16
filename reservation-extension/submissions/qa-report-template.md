@@ -23,6 +23,7 @@ Commit SHA:
 |11|AC05|integration|the confirmed extention apear on the audit |201|
 |12|AC06|integration|the rejected extention does not apear on the audit |409|
 |13|AC08|API|try to repeat the same extention |409|
+|14|AC07|integration|valid etention but incorrect data presistence|500|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
