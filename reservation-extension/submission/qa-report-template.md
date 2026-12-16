@@ -30,6 +30,7 @@ Commit SHA:
 | Tc11| 7 | integration | extending a reservation without recording in Logs |500 500 and reservation end hasn't changed|
 | Tc12| 8 | api | further extending a reservation |422|
 | Tc13| 1 | api | Extending a reservation with own it |200|
+| Tc14| 2 | api | Extending confirmed reservation before its end|200|
 
 ## Execution evidence
 
