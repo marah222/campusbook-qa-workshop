@@ -13,7 +13,7 @@ Commit SHA:
 |2 | AC1 |api |Correct request from a true user|201|
 |3 | AC2 |api |request from the valid user during session|201|
 |4 | AC2 |api |request from the valid user before session|201|
-|5 | AC2 |api |request from the valid user before session|400|
+|5 | AC2 |api |request from the valid user after session|400|
 |6 | AC3 |api |request from the valid user to extend withing the limt|201|
 |7 | AC3 |api |request from the valid user to extend over the limit|422|
 |8 | AC3 |api |request from the valid user include start before 9:00 |422|
