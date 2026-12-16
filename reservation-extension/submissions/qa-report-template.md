@@ -21,7 +21,8 @@ Commit SHA:
 |9|AC03|API|the new duration is more than 120 minute|422|
 |10|AC03|API|the new end is after 18 (end of the campus houre)|422|
 |11|AC05|integration|the confirmed extention apear on the audit |201|
-|12|AC05|integration|the rejected extention does not apear on the audit |409|
+|12|AC06|integration|the rejected extention does not apear on the audit |409|
+|13|AC08|API|try to repeat the same extention |409|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
