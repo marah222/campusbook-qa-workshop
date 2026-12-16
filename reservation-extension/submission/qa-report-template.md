@@ -11,13 +11,13 @@ Commit SHA:
 |reservation time exceed 120 minutes after extending| low | api
 |exteding reservation to time after 18:00 or before present time | high | api|
 |conflictiog with other reservations | very high | api
-|Failure to record in the audit log | vety high | integration
-|Failed to report the error | vety high | integration
+|Failure to record in the audit log | very high | integration
+|Failed to report the error | very high | integration
 
 ## Test design
 
-| ID  | AC  | Level | Preconditions / input | Expected result |
-| --- | --- | ----- | --------------------- | --------------- |
+| ID | AC | Level | Preconditions / input | Expected result |
+| Tc01| 1 | api | Extending a reservation with out own it|403|
 
 ## Execution evidence
 
