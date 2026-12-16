@@ -4,8 +4,9 @@ Commit SHA:
 
 ## Test Strategy
 
-| Rixk | Priority | Test Level
+| Rixk | Priority | Test Level|
 |Unaouthreized| high | api |
+|extending unconfirmed reservation | high | api|
 
 ## Test design
 
