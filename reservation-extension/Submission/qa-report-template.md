@@ -19,6 +19,7 @@ integration | very High | partial changes if either write or commit fails
 |  3 | 02 |  API  | extend after current end                    | 409 |
 |  4 | 03 |  API  | new time befor the stored end               | 422 |
 |  5 | 03 |  API  | Total duration longer than 120 minutes      | 422 |
+|  6 | 03 |  API  | new time end after 18:00                    | 422 |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
