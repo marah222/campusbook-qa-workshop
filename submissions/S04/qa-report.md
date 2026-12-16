@@ -13,6 +13,7 @@ Commit SHA:
 |TC01| AC01 |API |Non-owner |403|
 |TC02| AC03 |API |Duration exceeds limit | 422|
 |TC03| AC02 |Integration |no existing reservation | 404|
+|TC04| AC02 |Integration|expired reservation |409 |
 
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
