@@ -10,6 +10,7 @@ api| High     | full time to reservation exceed 120 minutes
 api| High     | original start befor 9:00 or original campus date later than 18:00
 api| High     | extend time but another person reserve same room during extend time
 integration| very High | change on other reservation field when success extend
+integration | very High | change the reservation and audit record when unsuccess extend
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
