@@ -23,7 +23,7 @@ integration | very High | partial changes if either write or commit fails
 |  7 | 04 |  API  | extend reservation where the same room have reservetion confirmed during the time   | 409 |
 |  8 | 05 | Integration | correct extend reservation and no add to log                                  | 500 |
 |  9 | 05 | Intgration  | success extend reservation    | 200: { reservation, extension }; body { newEndTime }|
-|  10| 05 | Integration | uncorrect extend reservation and check no changes|                            | 400 |
+|  10| 05 | Integration | uncorrect extend reservation and check no changes |                           | 400 |
 |  11| 06 | Integration | correct extend reservation                                                    | 409 |
 |  12| 07 | Integration | correct extend reservations                                                   | 409 |
 |  13| 08 | API         | extend where the new end time equal current end                               | 422 |
