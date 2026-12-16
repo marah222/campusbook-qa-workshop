@@ -3,6 +3,7 @@ Commit SHA:
 ## Test strategy
 |Test level|priority|Risk|
 |integration|high|not the owner|
+|API|moderate|break the time policy|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
