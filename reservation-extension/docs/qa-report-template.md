@@ -1,5 +1,8 @@
 # QA report — SNN
 Commit SHA:
+## Test stratgy
+|Risk | level |priority|
+|---|---|---|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
