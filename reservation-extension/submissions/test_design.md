@@ -29,6 +29,8 @@ Commit SHA:
 | TC10 | AC03 | API | the requested end before 18:00 | 200: { reservation, extension }; body { newEndTime } |
 | TC11 | AC04 | API | The extended interval overlaps with other CONFIRMED reservation | 409 |
 | TC12 | AC04 | API | The extended interval dosen't overlap with other CONFIRMED reservation | 200 |
+| TC13 | AC04 | API | The extended interval overlaps with a CONFIRMED reservation for another room | 200 |
+
 
 
 ## Execution evidence
