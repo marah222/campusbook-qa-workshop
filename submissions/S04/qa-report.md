@@ -4,8 +4,8 @@ Commit SHA:
 | Test Level  | Priority  | Risk  |
 | API | high | Unauthorized access |
 |Integration | high | inconsisstent data |
-|Integration | high |  existing reservation update fail after success|
-
+|Integration | high | existing reservation update fails after success |
+|Integration | high | Rejected requests affect reservations |
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
