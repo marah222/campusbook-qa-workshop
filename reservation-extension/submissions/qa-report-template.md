@@ -6,7 +6,7 @@ Commit SHA:
 |alter after seesion ends |api|high|
 |violation in the session lenght policy|api|high|
 |overlap between 2sessions|integration|veryhigh|
-
+|audit record not created |integration|veryhigh|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |1 | AC1 |api |Correct request from a user with different id|403|
@@ -21,7 +21,11 @@ Commit SHA:
 |10| AC4 |integration|request to extend overlaps with a session start partialy same room|409|
 |11| AC4 |integration|request to extend to the start of a session (adjacency case)|200|
 |12| AC4 |integration|overlapping with Cancelled reservation do not raise ovelrap error|200|
-|12| AC4 |integration|overlapping with reservation on other room do not raise ovelrap error|200|
+|13| AC5 |integration|valid request with no overlap, audit registerd|200|
+|14| AC5 |integration|valid request with no overlap, audit not registerd|500|
+|15| AC5 |integration|unvalid request with no overlap, audit not registerd|200|
+
+
 
 
 
