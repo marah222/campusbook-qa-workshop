@@ -15,8 +15,9 @@ Commit SHA:
 |TC03| AC02 |Integration |No existing reservation | 404|
 |TC04| AC02 |Integration|Expired reservation |409 |
 |TC05| AC04 |Integration|Existing reservation overlap with extended interval | 409 |
-|TC06| AC06 |Integration|Rejected request results in new audit record| 500 |
-|TC07| AC05 |Integration|extending request success fails making new audit record | 500|
+|TC06| AC06 |Integration|Rejected request / audit record written| 500 |
+|TC07| AC05 |Integration|extending request success / audit record not written| 500|
+ 
 
 
 ## Execution evidence
