@@ -5,4 +5,5 @@
 02- integration - High - Incorrect data presistance
 03- API - High -  out of campus date and time
 04- API - High -  reservation duration out of range (120 min)
-05- API - High - check 
+05- API - High - conflict between already confirmed reservation and extended reservation
+06-  
