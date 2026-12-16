@@ -20,6 +20,9 @@ Commit SHA:
 | TC01 | AC01 | API | Non Owner | 403 |
 | TC02 | AC01 | API | Owner | 200: { reservation, extension }; body { newEndTime } |
 | TC03 | AC02 | API | current time after the reservation's end | 409 |
+| TC04 | AC02 | API | current time after the reservation's end | 200: { reservation, extension }; body { newEndTime } |
+| TC05 | AC03 | API | The requested end before the stored end | 422 |
+
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
