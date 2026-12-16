@@ -17,5 +17,7 @@
 01- AC01 - API - non_owner - 403
 02- AC02 - API - request from owner of a running booking for extention - 422
 03- AC03 - API - requested end before the stored end - 422
-04- Ac03 - API - out of campus time - 422
+04- AC03 - API - out of campus time - 422
+05- AC03 - API - out of campus date - 422
+
 
