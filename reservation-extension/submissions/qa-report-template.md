@@ -15,6 +15,7 @@ Commit SHA:
 |3|AC02|API|user try to extend a reservation before the end of the stored one|201|
 |4|AC02|API|user try to extend a reservation after the end of the stored one|409|
 |5|AC02|API|user try to extend a reservation at the end of the stored one|409|
+|6|AC03|API|the new end before the stored end |409|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
