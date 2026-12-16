@@ -27,6 +27,9 @@ Commit SHA:
 | TC08 | AC03 | API | Total duration don't exeed 120 minutes | 200: { reservation, extension }; body { newEndTime } |
 | TC09 | AC03 | API | the requseted end later than 18:00 | 422 |
 | TC10 | AC03 | API | the requested end before 18:00 | 200: { reservation, extension }; body { newEndTime } |
+| TC11 | AC04 | API | The extended interval overlaps with other CONFIRMED reservation | 409 |
+| TC12 | AC04 | API | The extended interval dosen't overlap with other CONFIRMED reservation | 200 |
+
 
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
