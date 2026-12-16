@@ -16,9 +16,11 @@ Commit SHA:
 |4|AC02|API|user try to extend a reservation after the end of the stored one|409|
 |5|AC02|API|user try to extend a reservation at the end of the stored one|409|
 |6|AC03|API|the new end before the stored end |409|
-|7|AC03|API|the new end after the stored end |201|
+|7|AC03|API|the new end after the stored end and before 18 (end of the campus houre)|201|
 |8|AC03|API|the new duration is less than 120 minute|201|
 |9|AC03|API|the new duration is more than 120 minute|201|
+|10|AC03|API|the new end is after 18 (end of the campus houre)|422|
+
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
