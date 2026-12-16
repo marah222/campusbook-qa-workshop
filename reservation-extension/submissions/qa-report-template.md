@@ -18,7 +18,7 @@ Commit SHA:
 |6|AC03|API|the new end before the stored end |409|
 |7|AC03|API|the new end after the stored end |201|
 |8|AC03|API|the new duration is less than 120 minute|201|
-
+|9|AC03|API|the new duration is more than 120 minute|201|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
