@@ -22,6 +22,7 @@ Commit SHA:
 | Tc03| 2 | api | Extending a booking after it has ended|409|
 | Tc04| 3 | api | Extending to an end time that is earlier than the current end time of the booking|422|
 | Tc05| 3 | api | Extending a reservatoin untill all resevation time becomes more than 120 minuets|422|
+| Tc06| 3 | api | Extending to an end time that is earlier than 9:00 or later than 18:00|422|
 
 ## Execution evidence
 
