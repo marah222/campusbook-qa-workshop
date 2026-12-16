@@ -1,6 +1,6 @@
 # Reservation Extension — API contract
 
-Status: proposed baseline, pending instructor approval. See [story](user-story.md).
+Status: implementation baseline v1.0. See [story](user-story.md).
 
 Local standalone server, proposed default port 3001. JSON responses use application/json. Demo identity header x-demo-user must be exactly alice or bob. It is not authentication.
 

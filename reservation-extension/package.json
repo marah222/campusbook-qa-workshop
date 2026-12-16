@@ -9,6 +9,10 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "verify:environment": "node scripts/verify-environment.mjs",
     "verify:tools": "vitest run --config vitest.config.ts infrastructure/environment.test.ts && playwright test --config playwright.config.ts",
-    "verify": "npm run verify:environment && npm run typecheck && npm run verify:tools"
+    "verify": "npm run verify:environment && npm run typecheck && npm run verify:tools && npm run verify:database",
+    "db:init": "node scripts/database-cli.ts init",
+    "db:inspect": "node scripts/database-cli.ts inspect",
+    "db:reset": "node scripts/database-cli.ts reset",
+    "verify:database": "vitest run --config vitest.config.ts infrastructure/database.test.ts"
   }
 }

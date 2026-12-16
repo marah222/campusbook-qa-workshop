@@ -1,6 +1,6 @@
 # Reservation Extension — data model
 
-Status: proposed baseline, pending instructor approval.
+Status: implementation baseline v1.0.
 
 SQLite database, separate from the existing application. Foreign keys enabled for every connection. All stored timestamps are integer UTC epoch milliseconds; the API converts them to canonical UTC strings.
 
@@ -20,3 +20,5 @@ The update and audit insert must commit together or roll back together. The audi
 Development database persists across server restarts. Automated tests use isolated temporary databases or in-memory SQLite instances as appropriate; never reset the development database during tests. Seed data and reset commands will be documented with the implementation.
 
 Sources: existing CampusBook reservation fixture fields and the new story's persistence criteria.
+
+Initial dataset: alice, bob; rooms R101–R103; reservations BK-101, BK-102, BK-103 as in the original teaching fixtures. Schema version 1 is recorded in PRAGMA user_version.

@@ -1,6 +1,6 @@
 # CB-EXT-01 — Reservation Extension
 
-Status: proposed baseline, pending instructor approval.
+Status: implementation baseline v1.0.
 
 As a student with a confirmed reservation, I want to extend its end time so that I can continue using the same room without creating another booking or interfering with another reservation.
 
