@@ -26,6 +26,7 @@ Commit SHA:
 |14|AC07|integration|valid etention but incorrect data presistence|500|
 |15|AC08|API|try to make multiple valid extentions on the same room |201|
 |16|AC04|integration|the extention is overlaped with existing reservation|409|
+|17|AC04|integration|the extention is adjustent with existing reservation|201|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
