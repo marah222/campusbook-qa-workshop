@@ -7,6 +7,7 @@ Commit SHA:
 | Extend after finishing the reservation | Meduim | API |
 | The New End is before the original End | Low | API |
 | Extend Overlap | High | API |
+| Extended Updates edites the end only | High | API |
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
