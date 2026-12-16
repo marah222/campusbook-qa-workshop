@@ -14,8 +14,8 @@ integration | very High | change the reservation and audit record when unsuccess
 integration | very High | partial changes if either write or commit fails
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-|  1 | 01 |  API  | non-owner or anothor owner | 403 |
-|01 |
+|  1 | 01 |  API  | non-owner or anothor owner         | 403 |
+|  2 | 02 |  API  | extend the reservation unconfirmed | 422 |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
