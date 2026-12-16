@@ -27,6 +27,7 @@ Commit SHA:
 | Tc08| 5 | api | updateing reservation's other fields with the reservation's end after extending the reservatoin|422|
 | Tc09| 5 | integration | extending a reservation |409|
 | Tc10| 6 | integration | extending a reservation |409|
+| Tc11| 7 | integration | extending a reservation |409|
 
 ## Execution evidence
 
