@@ -5,6 +5,8 @@ Commit SHA:
 |integration|high|not the owner|
 |API|moderate|break the time policy|
 |integration|high|overlap with confirmed reservation|
+|integration|high|confiremed extention saved on the audit and rejected does not|
+|integration|high|the extentionwith saving in the audit is a transaction|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
