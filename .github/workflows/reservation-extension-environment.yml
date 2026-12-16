@@ -16,6 +16,20 @@ jobs:
           node-version-file: reservation-extension/.nvmrc
       - run: npm ci --no-audit --no-fund
       - run: npm --prefix reservation-extension run verify
+      - name: Verify development database commands
+        working-directory: reservation-extension
+        run: |
+          npm run db:init
+          npm run db:init
+          npm run db:inspect
+          if npm run db:reset; then
+            echo "Reset unexpectedly succeeded without confirmation"
+            exit 1
+          fi
+          npm run db:reset -- --confirm
+          npm run db:inspect
+          git check-ignore database/campusbook.sqlite
+          node --input-type=module -e "import {DatabaseSync} from 'node:sqlite'; import assert from 'node:assert/strict'; const db=new DatabaseSync('database/campusbook.sqlite'); try {assert.equal(db.prepare('SELECT count(*) AS n FROM reservations').get().n,3); assert.equal(db.prepare('SELECT count(*) AS n FROM reservation_extensions').get().n,0);} finally {db.close();}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
