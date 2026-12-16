@@ -29,6 +29,6 @@
 13- AC03 - API - request for extention with no end date - 400
 14- AC04 - API - request for extention of a non_existing reservation - 404
 15- AC04 - API - request for extention reservation but for a different room - 403
-16- AC05 - integration - succesfull extention/failed audit - 500/check resrvation not edited
-17- 
+16- AC07 - integration - succesfull extention/failed audit - 500/check resrvation not edited
+17- AC05 - integratio - succesfull extention - 200/check changed end field for reservation and that other fields remain unchanged
 
