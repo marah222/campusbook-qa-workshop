@@ -16,6 +16,7 @@ integration | very High | partial changes if either write or commit fails
 | ID | AC | Level | Preconditions / input | Expected result |
 |  1 | 01 |  API  | non-owner or anothor owner         | 403 |
 |  2 | 02 |  API  | extend the reservation unconfirmed | 422 |
+|  3 | 02 |  aPI  | extend after nurrent end           | 409 |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
