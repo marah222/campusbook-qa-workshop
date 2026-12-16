@@ -15,3 +15,4 @@
 | ID | AC | Level | Preconditions / input | Expected result |
 
 01- AC01 - API - non_owner - 403
+02- AC02 - API - request from owner of a running booking for extention - 422
