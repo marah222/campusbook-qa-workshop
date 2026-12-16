@@ -2,8 +2,9 @@
 Commit SHA:
 ## Test Strategy
 | Test Level  | Priority  | Risk  |
-| API | high | Unauthorized access
-|Integration | high | inconsisstent data
+| API | high | Unauthorized access |
+|Integration | high | inconsisstent data |
+|Integration | high |  existing reservation update fail after success|
 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
