@@ -1,0 +1,38 @@
+name: Reservation Extension Student QA
+on:
+  pull_request:
+    branches: ['qa/reservation-extension-base']
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  student-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: reservation-extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: reservation-extension/.nvmrc
+      - run: npm ci --no-audit --no-fund
+        working-directory: .
+      - name: Typecheck
+        run: npm run typecheck
+      - name: API tests
+        if: success() || failure()
+        run: npm run test:api
+      - name: Integration tests and coverage
+        if: success() || failure()
+        run: npm run test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: student-qa-evidence
+          path: |
+            reservation-extension/playwright-report/
+            reservation-extension/test-results/
+            reservation-extension/coverage/
+          if-no-files-found: warn

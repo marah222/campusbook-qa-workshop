@@ -1,0 +1,1 @@
+Write your Playwright API tests here as *.spec.ts. Import createApiFixture from ../support/fixtures.ts. Create and close a fixture for each test. Use the Playwright request fixture with baseURL from the helper. No browser or manually started server is required.

@@ -1,0 +1,1 @@
+Write your Vitest integration tests here as *.test.ts. Import createIntegrationFixture from ../support/fixtures.ts. The helper returns a real SQLite database, service and close function. Create and close a fixture for each test. Do not use the development database.
