@@ -10,7 +10,8 @@ Commit SHA:
 |API|moderate|multiple extention is allowed but repeated extention is rejected|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-|---|---|---|---|---|
+|1|AC01|integration|user who is not the owner try to extend a reservation|403|
+
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
