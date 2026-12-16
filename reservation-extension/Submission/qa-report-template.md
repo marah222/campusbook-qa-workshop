@@ -5,6 +5,7 @@ Test Level | Priority | Risk
 api| High     | unauthorized access
 api| High     | extend but the state not be confirmed
 api| High     | extend after the current end
+api| middle   | after extend new time must be after stored end 
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
