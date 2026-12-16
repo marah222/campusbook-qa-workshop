@@ -21,4 +21,8 @@ npm run db:inspect
 npm run db:reset -- --confirm
 ```
 
-Reset destroys only the local development dataset. Stop the development server before resetting. Tests use separate databases. No feature API is implemented yet.
+Reset destroys only the local development dataset. Stop the development server before resetting. Tests use separate databases. The extension API is available.
+
+## Run the application
+
+From reservation-extension: `npm run dev`. Default address: http://127.0.0.1:3001. See docs/api-contract.md. Stop with Ctrl+C. The application uses the fixed teaching clock and the local persistent database.
