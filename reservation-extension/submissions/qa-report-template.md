@@ -4,6 +4,7 @@ Commit SHA:
 |Test level|priority|Risk|
 |integration|high|not the owner|
 |API|moderate|break the time policy|
+|integration|overlap with confirmed reservation|high|
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
