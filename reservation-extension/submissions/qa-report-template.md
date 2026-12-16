@@ -18,6 +18,11 @@ Commit SHA:
 |7 | AC3 |api |request from the valid user to extend over the limit|422|
 |8 | AC3 |api |request from the valid user include start before 9:00 |422|
 |9 | AC3 |api |request from the valid user include end after 18:00|422|
+|10| AC4 |integration|request to extend overlaps with a session start partialy same room|409|
+|11| AC4 |integration|request to extend to the start of a session (adjacency case)|200|
+|12| AC4 |integration|overlapping with Cancelled reservation do not raise ovelrap error|200|
+|12| AC4 |integration|overlapping with reservation on other room do not raise ovelrap error|200|
+
 
 
 
