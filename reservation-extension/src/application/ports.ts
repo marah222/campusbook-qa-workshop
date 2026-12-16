@@ -7,6 +7,7 @@ export interface ReservationRepository {
   listExtensions(id: string): ExtensionRecord[];
 }
 export class FixedClock implements Clock {
-  constructor(private readonly timestamp: number) {}
+  private readonly timestamp: number;
+  constructor(timestamp: number) { this.timestamp = timestamp; }
   now(): number { return this.timestamp; }
 }

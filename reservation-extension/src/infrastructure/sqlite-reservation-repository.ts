@@ -3,7 +3,8 @@ import type { ReservationRepository } from '../application/ports.ts';
 import type { Reservation, ExtensionRecord } from '../domain/reservation.ts';
 
 export class SqliteReservationRepository implements ReservationRepository {
-  constructor(private readonly db: DatabaseSync) {}
+  private readonly db: DatabaseSync;
+  constructor(db: DatabaseSync) { this.db = db; }
   findById(id: string): Reservation | undefined {
     return this.db.prepare('SELECT id,user_id AS userId,room_id AS roomId,start_time AS startTime,end_time AS endTime,people,status,created_at AS createdAt FROM reservations WHERE id=?').get(id) as Reservation | undefined;
   }

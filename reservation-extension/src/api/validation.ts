@@ -1,6 +1,8 @@
 import type { IncomingMessage } from 'node:http';
 export class HttpError extends Error {
-  constructor(readonly status: number, readonly code: string) { super(code); }
+  readonly status: number;
+  readonly code: string;
+  constructor(status: number, code: string) { super(code); this.status = status; this.code = code; }
 }
 export function identity(req: IncomingMessage): string {
   const value = req.headers['x-demo-user'];

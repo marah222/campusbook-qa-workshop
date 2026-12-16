@@ -30,6 +30,20 @@ jobs:
           npm run db:inspect
           git check-ignore database/campusbook.sqlite
           node --input-type=module -e "import {DatabaseSync} from 'node:sqlite'; import assert from 'node:assert/strict'; const db=new DatabaseSync('database/campusbook.sqlite'); try {assert.equal(db.prepare('SELECT count(*) AS n FROM reservations').get().n,3); assert.equal(db.prepare('SELECT count(*) AS n FROM reservation_extensions').get().n,0);} finally {db.close();}"
+      - name: Verify native development server
+        working-directory: reservation-extension
+        run: |
+          npm run dev > /tmp/extension-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat /tmp/extension-server.log' EXIT
+          for i in {1..20}; do
+            if curl --fail --silent -H 'x-demo-user: alice' http://127.0.0.1:3001/api/v1/reservations/BK-101 > /tmp/extension-response.json; then
+              node --input-type=module -e "import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs'; assert.equal(JSON.parse(readFileSync('/tmp/extension-response.json','utf8')).id,'BK-101')"
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

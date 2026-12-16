@@ -3,7 +3,9 @@ import { validateExtension } from '../domain/extension-policy.ts';
 import type { Clock, ReservationRepository } from './ports.ts';
 
 export class ExtensionService {
-  constructor(private readonly repository: ReservationRepository, private readonly clock: Clock) {}
+  private readonly repository: ReservationRepository;
+  private readonly clock: Clock;
+  constructor(repository: ReservationRepository, clock: Clock) { this.repository = repository; this.clock = clock; }
   private owned(id: string, userId: string): Reservation {
     const reservation = this.repository.findById(id);
     if (!reservation) throw new ExtensionError('RESERVATION_NOT_FOUND');
