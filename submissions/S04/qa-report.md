@@ -10,15 +10,15 @@ Commit SHA:
 |Integration | meduim | Rejected requests results in inserting audit record |
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
-|TC01| AC01 |API |Non-owner |403|
-|TC02| AC03 |API |Duration exceeds limit | 422|
-|TC03| AC02 |Integration |No existing reservation | 404|
-|TC04| AC02 |Integration|Expired reservation |409 |
+|TC01| AC01 |API |Non-owner |403 |
+|TC02| AC03 |API |Duration exceeds limit | 422 |
+|TC03| AC02 |Integration |No existing reservation | 404 |
+|TC04| AC02 |Integration|Expired reservation | 409 |
 |TC05| AC04 |Integration|Existing reservation overlap with extended interval | 409 |
 |TC06| AC06 |Integration|Rejected request / audit record written| 500 |
-|TC07| AC05 |Integration|Extending request success / audit record not written| 500|
-|TC08| AC03 |Integration|Updated end is before the orginal | 400|
-
+|TC07| AC05 |Integration|Extending request success / audit record not written| 500 |
+|TC08| AC03 |Integration|Updated end is before the orginal | 400 |
+|TC09| AC07 |Integration|failure report not written | 500 |
 
 
 ## Execution evidence
