@@ -5,7 +5,8 @@ Test Level | Priority | Risk
 api| High     | unauthorized access
 api| High     | extend but the state not be confirmed
 api| High     | extend after the current end
-api| High   | after extend new time must be after stored end
+api| High     | after extend new time must be after stored end
+api| High     | full time to reservation exceed 120 minutes
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
