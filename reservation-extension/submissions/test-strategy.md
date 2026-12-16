@@ -20,6 +20,7 @@
 04- AC03 - API - out of campus time - 422
 05- AC03 - API - out of campus date (in weekend) - 422
 06- AC03 - API - out of campus date (in weekend) and time - 422
+07- ACO3 - API - exceeded time limit - 422
 
 
 
