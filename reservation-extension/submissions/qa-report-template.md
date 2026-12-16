@@ -18,9 +18,9 @@ Commit SHA:
 |6|AC03|API|the new end before the stored end |409|
 |7|AC03|API|the new end after the stored end and before 18 (end of the campus houre)|201|
 |8|AC03|API|the new duration is less than 120 minute|201|
-|9|AC03|API|the new duration is more than 120 minute|201|
+|9|AC03|API|the new duration is more than 120 minute|422|
 |10|AC03|API|the new end is after 18 (end of the campus houre)|422|
-
+|11|AC04|integration|the confirmed extention apear on the audit |201|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
