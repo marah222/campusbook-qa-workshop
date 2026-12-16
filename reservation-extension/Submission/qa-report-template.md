@@ -21,7 +21,7 @@ integration | very High | partial changes if either write or commit fails
 |  5 | 03 |  API  | Total duration longer than 120 minutes                                              | 422 |
 |  6 | 03 |  API  | new time end after 18:00 during same day                                            | 422 |
 |  7 | 04 |  API  | extend reservation where the same room have reservetion confirmed during the time   | 409 |
-
+|  8 | 05 | Integration | uncorrect extend reservation                                                   | 400 |
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
