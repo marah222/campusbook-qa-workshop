@@ -14,6 +14,7 @@ Commit SHA:
 |TC02| AC03 |API |Duration exceeds limit | 422|
 |TC03| AC02 |Integration |no existing reservation | 404|
 |TC04| AC02 |Integration|expired reservation |409 |
+|TC05| Ac04 ||Integration|existing reservation overlap with extended interval | 409
 
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
