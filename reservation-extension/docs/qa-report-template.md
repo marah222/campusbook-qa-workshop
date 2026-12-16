@@ -1,5 +1,6 @@
 # QA report — SNN
 Commit SHA:
+
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
