@@ -27,6 +27,7 @@ Commit SHA:
 |15|AC08|API|try to make multiple valid extentions on the same room |201|
 |16|AC04|integration|the extention is overlaped with existing reservation|409|
 |17|AC04|integration|the extention is adjustent with existing reservation|201|
+|18|AC01|integration|user who is the owner try to extend a reservation that does not exist|404|
 ## Execution evidence
 | Suite | Passed | Failed | Skipped | Evidence |
 |---|---:|---:|---:|---|
