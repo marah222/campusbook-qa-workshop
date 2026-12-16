@@ -3,7 +3,9 @@ Commit SHA:
 ## Test Strategy
 | Risk | Priority | Test Level |
 | Unauthorized extension | High | API |
-| Incorrect data presistence | High | API |
+| Incorrect data presistence | High | Integration |
+| Extend after finishing the reservation | Meduim | API |
+
 ## Test design
 | ID | AC | Level | Preconditions / input | Expected result |
 |---|---|---|---|---|
